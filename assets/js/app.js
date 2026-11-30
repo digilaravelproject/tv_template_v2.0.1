@@ -840,8 +840,8 @@ function tvApp() {
     // --- INFO PANEL CONTROLLER ---
     getInfoPanelTitle() {
       try {
-        if (this.currentView === "hotel_info") return this.t("icons.hotel_info", "HOTEL INFORMATION").toUpperCase();
-        if (this.currentView === "room_info") return this.t("icons.room_info", "ROOM INFORMATION").toUpperCase();
+        if (this.currentView === "hotel_info") return this.t("icons.hotel_info", "BAR & RESTAURANT").toUpperCase();
+        if (this.currentView === "room_info") return this.t("icons.room_info", "ABOUT US").toUpperCase();
         if (this.currentView === "amenities") return this.t("icons.amenities", "AMENITIES").toUpperCase();
         if (["our_city", "ourcity"].includes(this.currentView)) return this.t("icons.our_city", "OUR CITY").toUpperCase();
         return this.t("hotel_info", "INFORMATION").toUpperCase();
