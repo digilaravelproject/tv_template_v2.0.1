@@ -2,7 +2,7 @@ window.MENU_DATA = [
   {
     "id": "hotel_menu",
     "name": "Hotel Information",
-    "icon": "assets/images/icons/hotel_menu.png",
+    "icon": "assets/images/icons/hotelinfo.png",
     "status": "show",
     "sub_menus": [
       {
@@ -14,7 +14,7 @@ window.MENU_DATA = [
       {
         "id": "amenities",
         "name": "Amenities",
-        "icon": "assets/images/icons/roomservice.png",
+        "icon": "assets/images/icons/amenities.png",
         "status": "show"
       },
       {

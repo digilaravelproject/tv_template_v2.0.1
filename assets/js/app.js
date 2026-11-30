@@ -436,6 +436,10 @@ function tvApp() {
                   sub.name = "About Us";
                   sub.icon = "assets/images/icons/about_us.png";
                 }
+                if (sub.id === "amenities") {
+                  sub.name = "Amenities";
+                  sub.icon = "assets/images/icons/amenities.png";
+                }
                 if (sub.id === "hotel_info") {
                   sub.name = "Bar & Restaurant";
                   sub.icon = "assets/images/icons/restaurants.png";
@@ -464,7 +468,7 @@ function tvApp() {
             hotel_menu: "hotelinfo",
             hotel_info: "restaurants",
             room_info: "about_us",
-            amenities: "roomservice",
+            amenities: "amenities",
             interactive_services: "roomservice",
             apps: "apps",
             applications: "apps",
