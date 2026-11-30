@@ -432,8 +432,14 @@ function tvApp() {
                 return oA - oB;
               });
               cloned.sub_menus.forEach((sub) => {
-                if (sub.id === "room_info") sub.name = "About Us";
-                if (sub.id === "hotel_info") sub.name = "Bar & Restaurant";
+                if (sub.id === "room_info") {
+                  sub.name = "About Us";
+                  sub.icon = "assets/images/icons/about_us.png";
+                }
+                if (sub.id === "hotel_info") {
+                  sub.name = "Bar & Restaurant";
+                  sub.icon = "assets/images/icons/restaurants.png";
+                }
               });
             }
           }
@@ -457,7 +463,7 @@ function tvApp() {
           const map = {
             hotel_menu: "hotelinfo",
             hotel_info: "restaurants",
-            room_info: "amenities",
+            room_info: "about_us",
             amenities: "roomservice",
             interactive_services: "roomservice",
             apps: "apps",

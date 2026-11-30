@@ -8,7 +8,7 @@ window.MENU_DATA = [
       {
         "id": "room_info",
         "name": "About Us",
-        "icon": "assets/images/icons/amenities.png",
+        "icon": "assets/images/icons/about_us.png",
         "status": "show"
       },
       {
