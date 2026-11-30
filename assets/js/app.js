@@ -456,7 +456,7 @@ function tvApp() {
           const idKey = (item.id || "").toLowerCase().replace(/[\s-]+/g, "_");
           const map = {
             hotel_menu: "hotelinfo",
-            hotel_info: "hotelinfo",
+            hotel_info: "restaurants",
             room_info: "amenities",
             amenities: "roomservice",
             interactive_services: "roomservice",

@@ -20,7 +20,7 @@ window.MENU_DATA = [
       {
         "id": "hotel_info",
         "name": "Bar & Restaurant",
-        "icon": "assets/images/icons/hotelinfo.png",
+        "icon": "assets/images/icons/restaurants.png",
         "status": "show"
       }
     ]
