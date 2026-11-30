@@ -164,7 +164,11 @@ function tvApp() {
         }
         if ((_a = config.device) == null ? void 0 : _a.room_no) this.roomNo = config.device.room_no;
         if ((_c = (_b = config.hotel) == null ? void 0 : _b.media) == null ? void 0 : _c.logo_image) this.hotelLogo = config.hotel.media.logo_image;
-        if (Array.isArray(config.active_ott) && config.active_ott.length > 0) {
+        const hasFlutterBridge = Boolean(
+          (window.flutterBridge && (typeof window.flutterBridge.getInstalledApps === "function" || typeof window.flutterBridge.getTvInputs === "function")) ||
+          (window.FlutterBridge && typeof window.FlutterBridge.postMessage === "function")
+        );
+        if (!hasFlutterBridge && !this.hasSyncedInstalled && Array.isArray(config.active_ott) && config.active_ott.length > 0) {
           this.activeOttList = config.active_ott;
         }
         const hotelMedia = ((_d = config.hotel) == null ? void 0 : _d.media) || {};
@@ -794,8 +798,10 @@ function tvApp() {
         if (e && typeof e.preventDefault === "function") e.preventDefault();
         const view = this.currentView;
         if (["apps", "applications"].includes(view)) {
-          this.activeAppFocusIndex = 0;
-          if (typeof this.focusCurrentApp === "function") this.focusCurrentApp();
+          let last = parseInt(this.lastAppCardIndex, 10);
+          if (isNaN(last) || last < 0) last = 0;
+          this.activeAppFocusIndex = last;
+          if (typeof this.focusCurrentApp === "function") this.focusCurrentApp(last);
         } else if (["language", "languages"].includes(view)) {
           this.activeLangFocusIndex = 0;
           if (typeof this.focusCurrentLanguage === "function") this.focusCurrentLanguage();
