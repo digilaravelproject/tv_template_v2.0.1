@@ -424,6 +424,18 @@ function tvApp() {
           const cloned = { ...item };
           if (Array.isArray(cloned.sub_menus) && cloned.sub_menus.length > 0) {
             cloned.sub_menus = this.filterActiveMenus(cloned.sub_menus);
+            if (cloned.id === "hotel_menu") {
+              const order = { room_info: 1, amenities: 2, hotel_info: 3 };
+              cloned.sub_menus.sort((a, b) => {
+                const oA = order[a.id] || 99;
+                const oB = order[b.id] || 99;
+                return oA - oB;
+              });
+              cloned.sub_menus.forEach((sub) => {
+                if (sub.id === "room_info") sub.name = "About Us";
+                if (sub.id === "hotel_info") sub.name = "Bar & Restaurant";
+              });
+            }
           }
           return cloned;
         });
@@ -540,7 +552,8 @@ function tvApp() {
             try {
               this.menuStack.push({ list: this.currentMenuList, index: this.activeMenuIndex, title: this.currentMenuTitle });
               this.currentMenuList = item.sub_menus;
-              this.activeMenuIndex = 0;
+              const aboutIdx = item.sub_menus.findIndex((s) => (s.id && (s.id.toLowerCase() === "room_info" || s.id.toLowerCase() === "about_us" || s.id.toLowerCase() === "about")) || (s.name && s.name.toLowerCase().includes("about")));
+              this.activeMenuIndex = aboutIdx !== -1 ? aboutIdx : 0;
               this.currentMenuTitle = item.name;
               setTimeout(() => {
                 this.isMenuFlipping = false;

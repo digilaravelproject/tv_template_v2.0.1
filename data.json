@@ -249,20 +249,20 @@
         "status": "show",
         "sub_menus": [
           {
+            "id": "room_info",
+            "name": "About Us",
+            "icon": "assets\/images\/icons\/amenities.png",
+            "status": "show"
+          },
+          {
             "id": "amenities",
             "name": "Amenities",
             "icon": "assets\/images\/icons\/roomservice.png",
             "status": "show"
           },
           {
-            "id": "room_info",
-            "name": "Room",
-            "icon": "assets\/images\/icons\/amenities.png",
-            "status": "show"
-          },
-          {
             "id": "hotel_info",
-            "name": "Facilities",
+            "name": "Bar & Restaurant",
             "icon": "assets\/images\/icons\/hotelinfo.png",
             "status": "show"
           }
