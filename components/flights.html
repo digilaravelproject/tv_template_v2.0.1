@@ -97,10 +97,11 @@
                 <button id="flight-focus-tab_departures" 
                     @click="switchFlightTab('departures')"
                     @mouseenter="flightFocusZone = 'tabs'; flightFocusIndex = 0; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                    class="px-6 py-2 rounded-2xl text-sm font-black tracking-wider uppercase transition-all flex items-center space-x-2.5 cursor-pointer"
+                    class="px-6 py-2 rounded-2xl text-sm font-black tracking-wider uppercase transition-all flex items-center space-x-2.5 cursor-pointer border outline-none focus:outline-none"
                     :class="[
-                            activeFlightTab === 'departures' ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_25px_rgba(251,191,36,0.4)]' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10',
-                            (flightFocusZone === 'tabs' && flightFocusIndex === 0) ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : ''
+                            (flightFocusZone === 'tabs' && flightFocusIndex === 0)
+                                ? 'bg-amber-400 text-black border-amber-300 shadow-[0_0_25px_rgba(251,191,36,0.85)] scale-105'
+                                : (activeFlightTab === 'departures' ? 'bg-amber-400/15 text-amber-300 border-amber-400/50' : 'bg-white/5 text-slate-400 hover:text-white border-white/10')
                         ]">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -113,10 +114,11 @@
                 <button id="flight-focus-tab_arrivals" 
                     @click="switchFlightTab('arrivals')"
                     @mouseenter="flightFocusZone = 'tabs'; flightFocusIndex = 1; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                    class="px-6 py-2 rounded-2xl text-sm font-black tracking-wider uppercase transition-all flex items-center space-x-2.5 cursor-pointer"
+                    class="px-6 py-2 rounded-2xl text-sm font-black tracking-wider uppercase transition-all flex items-center space-x-2.5 cursor-pointer border outline-none focus:outline-none"
                     :class="[
-                            activeFlightTab === 'arrivals' ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-black shadow-[0_0_25px_rgba(251,191,36,0.4)]' : 'bg-white/5 text-slate-300 hover:text-white border border-white/10',
-                            (flightFocusZone === 'tabs' && flightFocusIndex === 1) ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : ''
+                            (flightFocusZone === 'tabs' && flightFocusIndex === 1)
+                                ? 'bg-amber-400 text-black border-amber-300 shadow-[0_0_25px_rgba(251,191,36,0.85)] scale-105'
+                                : (activeFlightTab === 'arrivals' ? 'bg-amber-400/15 text-amber-300 border-amber-400/50' : 'bg-white/5 text-slate-400 hover:text-white border-white/10')
                         ]">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                         <path
@@ -303,22 +305,22 @@
 
         <!-- TV Remote Keys Helper Bar -->
         <div
-            class="px-8 py-2.5 bg-black/80 border-t border-white/10 flex items-center justify-between text-2xs font-bold text-slate-400 uppercase tracking-wider">
-            <div class="flex items-center space-x-7">
-                <span class="flex items-center space-x-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono text-3xs">◄ ►</span>
+            class="px-8 py-4 bg-black/80 border-t border-white/10 flex items-center justify-between text-lg font-bold text-slate-200 uppercase tracking-wider">
+            <div class="w-full flex items-center justify-between gap-8">
+                <span class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">◄ ►</span>
                     <span>Switch Tabs / Pages</span>
                 </span>
-                <span class="flex items-center space-x-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono text-3xs">▲ ▼</span>
+                <span class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">▲ ▼</span>
                     <span>Select Flight Rows</span>
                 </span>
-                <span class="flex items-center space-x-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono text-3xs">OK</span>
+                <span class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">OK</span>
                     <span>Select / Refresh / Page</span>
                 </span>
-                <span class="flex items-center space-x-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono text-3xs">BACK</span>
+                <span class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">BACK</span>
                     <span>Exit to Menu</span>
                 </span>
             </div>
