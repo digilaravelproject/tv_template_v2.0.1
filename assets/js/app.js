@@ -711,10 +711,8 @@ function tvApp() {
       try {
         this.selectedLangFile = file;
         this.justSelectedLang = true;
-        if (typeof idx === "number") {
-          this.activeLangFocusIndex = idx;
-          this.focusCurrentLanguage();
-        }
+        this.activeLangFocusIndex = "apply";
+        this.focusCurrentLanguage();
       } catch (e) {
         console.warn("[TVApp] selectLanguage error:", e);
       }
