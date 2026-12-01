@@ -1071,6 +1071,8 @@ function tvApp() {
           if (typeof this.activeLangFocusIndex === "number") {
             this.selectedLangFile = this.availableLanguages[this.activeLangFocusIndex].file;
             this.justSelectedLang = true;
+            this.activeLangFocusIndex = "apply";
+            this.focusCurrentLanguage();
           } else if (this.activeLangFocusIndex === "apply") {
             this.applyLanguage();
           } else if (this.activeLangFocusIndex === "cancel") {
