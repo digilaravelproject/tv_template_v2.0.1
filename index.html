@@ -299,14 +299,6 @@
 
         <!-- RIGHT COLUMN: Details & Specifications / Features -->
         <div class="flex-[1.4] flex flex-col rounded-2xl border-2 border-amber-500/60 bg-gradient-to-br from-[#121212]/95 to-[#080808]/95 p-9 shadow-[0_10px_30px_rgba(0,0,0,0.8),inset_0_0_15px_rgba(179,138,45,0.15)] backdrop-blur-md justify-start space-y-5 overflow-hidden">
-            
-
-
-            <!-- Location if Hotel Info -->
-            <template x-if="currentView === 'hotel_info' && (hotelData.hotel ? hotelData.hotel.hotel_location : '')">
-                <div class="text-amber-300 text-[22px] font-bold leading-snug flex-shrink-0"
-                     x-text="(hotelData.hotel ? hotelData.hotel.hotel_location : '')"></div>
-            </template>
 
             <!-- Description & Features Scroll Container (Smooth Remote Scrolling via DOWN / UP Arrows) -->
             <div id="info-description-scroll" class="flex-1 overflow-y-auto pr-3 select-text space-y-5 scrollbar-none" style="scrollbar-width: none; scroll-behavior: smooth;">

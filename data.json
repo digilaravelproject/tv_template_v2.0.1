@@ -1,145 +1,85 @@
 {
   "status": true,
   "message": "Template version details fetched successfully.",
-  "server_time": "2026-11-09T15:45:50+05:30",
-  "timestamp": 1794219350086,
+  "server_time": "2026-12-01T12:03:22+05:30",
+  "timestamp": 1796106802439,
   "timezone": "Asia\/Kolkata",
   "utc_offset_seconds": 19800,
   "data": {
     "auth": {
-      "token": "4zKJz2DxCivz6lbUctbSZAzuj2L5N0yrlVUi7uDapf9K80yUsxn1fBbRBnp3xgaozHrJCPmTJ4t5exjJ",
+      "token": "clAlDxfUU0eezeV4LhOqb9eVHhmxdRBIJToz3XQWoNVSrcbNaCvcsqWLaHnyIj8gxBOSlM1FndmCuRU1",
       "is_demo": false,
       "demo_expires_at": null,
       "demo_days_left": null
     },
     "template": {
       "template_id": 2,
-      "latest_version": "8.5",
+      "latest_version": "15.5",
       "old_version": null,
-      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v8_5_1792224500.zip",
-      "uploaded_at": "2026-10-17T13:38:21+05:30",
+      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v15_5_1796050113.zip",
+      "uploaded_at": "2026-11-30T20:18:35+05:30",
       "is_update_available": false
     },
     "device": {
-      "room_no": "666",
-      "device_id": "LG-TV-MUB5TQUS-HJDB6G51",
-      "mac_address": "00:E0:91:AA:BB:CC",
-      "ip_address": "192.168.1.150",
-      "model": "WEBOS26_SIMULATOR",
-      "brand": "LG",
-      "os_version": "webOS 02.16.30"
+      "room_no": "101",
+      "device_id": "f228a95a52021f63",
+      "mac_address": "DE:0D:43:43:6A:6C",
+      "ip_address": "192.168.1.116",
+      "model": "DV-905XSTV HTL",
+      "brand": "DishTV",
+      "os_version": "12"
     },
     "hotel": {
-      "hotel_name": "Taj Mahal Palace, Mumbai",
-      "city": "Mumbai",
-      "hotel_location": "Apollo Bunder, Colaba, Mumbai, Maharashtra 400001, India",
+      "hotel_name": "W Hotel",
+      "city": "Panjim",
+      "hotel_location": "Vagator Beach, Bardez,",
       "timezone": "Asia\/Kolkata",
-      "description": "Welcome to Taj Mahal Palace, Mumbai. We are delighted to have you as our guest. Enjoy world-class hospitality, luxurious accommodations, fine dining, and exceptional service. We wish you a comfortable and memorable stay.",
-      "owner_name": "Darshan Kondekar",
-      "email": "darshankondekar01@gmail.com",
-      "phone": "8975845684",
+      "description": null,
+      "owner_name": "Milind Kulkarni",
+      "email": "emkekulkarni@gmail.com",
+      "phone": "9821513611",
       "emergency_contacts": {
-        "reception": "Ext. 0 \/ +91 22 6665 3366",
+        "reception": "Ext. 0 \/ 9821513611",
         "dining": "Ext. 102 (24x7 Available)",
-        "medical_sos": "Ext. 9999 (Emergency Desk)",
-        "email": "reservations.mumbai@tajhotels.com"
+        "medical_sos": "Ext. 999 (Emergency Desk)",
+        "email": "emkekulkarni@gmail.com"
       },
       "media": {
-        "logo_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_logos\/logo_1794215091_GqhoSCVx.webp",
-        "cover_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_images\/cover_1787134741_N2frsodd.webp",
-        "slider_images": [
-          "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_sliders\/slider_1787134742_7t2R5goL.webp"
-        ]
+        "logo_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_logos\/logo_1795864080_dfDBf48L.webp",
+        "cover_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_images\/cover_1795863925_VIxIZgeZ.webp",
+        "slider_images": []
       },
       "active_plan": {
-        "plan_name": "Deluxe Plan",
+        "plan_name": "Premium Plan",
         "plan_price": "1.00",
-        "purchase_date": "2026-11-07T12:55:25+05:30",
-        "expiry_date": "2026-12-07T12:55:25+05:30"
+        "purchase_date": "2026-11-23T15:46:19+05:30",
+        "expiry_date": "2027-11-23T15:46:19+05:30"
       }
     },
-    "guest_info": null,
+    "guest_info": {
+      "name": "Milind Kulkarni",
+      "mobile_number": "9821513611",
+      "check_in_datetime": "2026-11-29T20:48:00+05:30",
+      "check_out_datetime": "2026-12-03T20:49:00+05:30"
+    },
     "active_ott": [
-      {
-        "id": "playstore",
-        "name": "Google Play Store",
-        "package_name": "com.android.vending",
-        "icon_name": "google-play.svg",
-        "icon_slug": "google-play",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/google-play.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/google-play.svg"
-      },
       {
         "id": "netflix",
         "name": "Netflix",
-        "package_name": "com.netflix.mediaclient",
+        "package_name": "com.netflix.ninja",
         "icon_name": "netflix.svg",
         "icon_slug": "netflix",
         "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/netflix.svg",
         "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/netflix.svg"
       },
       {
-        "id": "hotstar",
-        "name": "Disney+ Hotstar",
-        "package_name": "in.startv.hotstar",
-        "icon_name": "hotstar.svg",
-        "icon_slug": "hotstar",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hotstar.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hotstar.svg"
-      },
-      {
-        "id": "prime",
-        "name": "Amazon Prime Video",
-        "package_name": "com.amazon.avod.thirdpartyclient",
-        "icon_name": "prime-video.svg",
-        "icon_slug": "prime-video",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/prime-video.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/prime-video.svg"
-      },
-      {
         "id": "zee5",
         "name": "Zee5",
         "package_name": "com.graymatrix.did",
-        "icon_name": "zee5.svg",
-        "icon_slug": "zee5",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/zee5.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/zee5.svg"
-      },
-      {
-        "id": "sony-liv",
-        "name": "Sony LIV",
-        "package_name": "com.sony.liv",
-        "icon_name": "sonyliv.svg",
-        "icon_slug": "sonyliv",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/sonyliv.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/sonyliv.svg"
-      },
-      {
-        "id": "jiocinema",
-        "name": "JioCinema",
-        "package_name": "com.jio.media.ondemand",
-        "icon_name": "jiocinema.svg",
-        "icon_slug": "jiocinema",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/jiocinema.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/jiocinema.svg"
-      },
-      {
-        "id": "aha",
-        "name": "Aha",
-        "package_name": "ka.alua.aha",
-        "icon_name": "aha.svg",
-        "icon_slug": "aha",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/aha.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/aha.svg"
-      },
-      {
-        "id": "sun-nxt",
-        "name": "Sun NXT",
-        "package_name": "com.suntv.sunnxt",
-        "icon_name": "sun-nxt.svg",
-        "icon_slug": "sun-nxt",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/sun-nxt.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/sun-nxt.svg"
+        "icon_name": "zee5_1795503739_2ttiGd89.webp",
+        "icon_slug": "zee5_1795503739_2ttiGd89",
+        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/zee5_1795503739_2ttiGd89.webp",
+        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/zee5_1795503739_2ttiGd89.webp"
       },
       {
         "id": "mx-player",
@@ -160,85 +100,13 @@
         "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/discovery-plus.svg"
       },
       {
-        "id": "altbalaji",
-        "name": "ALTBalaji",
-        "package_name": "com.balaji.alt",
-        "icon_name": "altbalaji.svg",
-        "icon_slug": "altbalaji",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/altbalaji.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/altbalaji.svg"
-      },
-      {
-        "id": "eros-now",
-        "name": "Eros Now",
-        "package_name": "com.erosnow",
-        "icon_name": "eros-now.svg",
-        "icon_slug": "eros-now",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/eros-now.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/eros-now.svg"
-      },
-      {
-        "id": "hungama-play",
-        "name": "Hungama Play",
-        "package_name": "com.hungama.myplay.activity",
-        "icon_name": "hungama.svg",
-        "icon_slug": "hungama",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hungama.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hungama.svg"
-      },
-      {
-        "id": "hoichoi",
-        "name": "Hoichoi",
-        "package_name": "com.viewlift.hoichoi",
-        "icon_name": "hoichoi.svg",
-        "icon_slug": "hoichoi",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hoichoi.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/hoichoi.svg"
-      },
-      {
-        "id": "planet-marathi",
-        "name": "Planet Marathi",
-        "package_name": "com.planetmarathi.ott",
-        "icon_name": "planet-marathi.svg",
-        "icon_slug": "planet-marathi",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/planet-marathi.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/planet-marathi.svg"
-      },
-      {
-        "id": "chaupal",
-        "name": "Chaupal",
-        "package_name": "com.chaupal.app",
-        "icon_name": "chaupal.svg",
-        "icon_slug": "chaupal",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/chaupal.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/chaupal.svg"
-      },
-      {
-        "id": "manoramamax",
-        "name": "ManoramaMAX",
-        "package_name": "com.manoramamax.app",
-        "icon_name": "manoramamax.svg",
-        "icon_slug": "manoramamax",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/manoramamax.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/manoramamax.svg"
-      },
-      {
-        "id": "voot",
-        "name": "Voot",
-        "package_name": "com.tv.v18.viola",
-        "icon_name": "voot.svg",
-        "icon_slug": "voot",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/voot.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/voot.svg"
-      },
-      {
         "id": "youtube",
         "name": "YouTube",
         "package_name": "com.google.android.youtube.tv",
-        "icon_name": "youtube-1794217064.svg",
-        "icon_slug": "youtube-1794217064",
-        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/youtube-1794217064.svg",
-        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/youtube-1794217064.svg"
+        "icon_name": "youtube_1795238893_PwApCfaP.webp",
+        "icon_slug": "youtube_1795238893_PwApCfaP",
+        "icon_url": "https:\/\/app.paxtvlauncher.com\/images\/ott\/youtube_1795238893_PwApCfaP.webp",
+        "icon": "https:\/\/app.paxtvlauncher.com\/images\/ott\/youtube_1795238893_PwApCfaP.webp"
       }
     ],
     "menus": [
@@ -251,19 +119,19 @@
           {
             "id": "room_info",
             "name": "About Us",
-            "icon": "assets\/images\/icons\/about_us.png",
+            "icon": "assets\/images\/icons\/amenities.png",
             "status": "show"
           },
           {
             "id": "amenities",
             "name": "Amenities",
-            "icon": "assets\/images\/icons\/amenities.png",
+            "icon": "assets\/images\/icons\/roomservice.png",
             "status": "show"
           },
           {
             "id": "hotel_info",
             "name": "Bar & Restaurant",
-            "icon": "assets\/images\/icons\/restaurants.png",
+            "icon": "assets\/images\/icons\/hotelinfo.png",
             "status": "show"
           }
         ]
@@ -308,7 +176,7 @@
         "id": "input",
         "name": "TV Input",
         "icon": "assets\/images\/icons\/input.png",
-        "status": "show"
+        "status": "hide"
       },
       {
         "id": "ourcity",
@@ -326,173 +194,185 @@
     "hotel_info": [
       {
         "sr_no": 1,
-        "title": "Hotel Facility #1",
-        "description": "Experience the beauty of Taj Garden, a peaceful place with lush greenery and a relaxing atmosphere. Experiene the beauty of Taj Garden, a peaceful place with lush greenery and a relaxing atmosphere. Experience the beauty of Taj Garden, a peaceful pl",
+        "title": "ROCKPOOL",
+        "description": "Built into the cliffside above Vagator Beach with natural style pool, cabanas, and open-air seating. Rockpool is ultimate sundowner spot! Born from Goa\u2019s primal beat, Rockpool is a escape into epic sunsets, signature cocktails, and high-energy vibes.",
         "features": [
-          "fan 1",
-          "fan 2",
-          "fan 3",
-          "fan 4"
+          "Vegetarian friendly",
+          "Dinner, After-hours, Drinks",
+          "Family style",
+          "Free WiFi"
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134743_SmlTeaCv.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795926389_MsJ2zamH.webp"
       },
       {
         "sr_no": 2,
-        "title": "Hotel Facility #2",
-        "description": "hii",
+        "title": "Spice Traders",
+        "description": "Spice Traders is a modern Chinese dining experience inspired by the philosophies of China\u2019s Eight Great Cuisines. Designed as a social, high-energy space, it brings together bold, expressive flavors with inventive cocktails.",
         "features": [
-          "aa"
+          "Indoor and Outdoor seating",
+          "Full bar available",
+          "Wheelchair accessible",
+          "Smoking area"
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134745_loivNn06.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795927216_8cR5djCN.webp"
       },
       {
         "sr_no": 3,
-        "title": "Hotel Facility #3",
-        "description": "newww",
+        "title": "The Kitchen Table",
+        "description": "The Kitchen Table is indoor and poolside all-day dining restaurant offering a mix of international classics, European and North Indian dishes, and contemporary Goan coastal flavors.  Serves breakfast, lunch, brunch, and dinner through live counter.",
         "features": [
-          "tessssr"
+          "Reservation required",
+          "Gluten free and Vegan options",
+          "Pool table",
+          "Indoor seating"
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134746_nN2XehL0.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795927827_DCmd31Oe.webp"
+      }
+    ],
+    "facilities": [
+      {
+        "sr_no": 1,
+        "title": "ROCKPOOL",
+        "description": "Built into the cliffside above Vagator Beach with natural style pool, cabanas, and open-air seating. Rockpool is ultimate sundowner spot! Born from Goa\u2019s primal beat, Rockpool is a escape into epic sunsets, signature cocktails, and high-energy vibes.",
+        "features": [
+          "Vegetarian friendly",
+          "Dinner, After-hours, Drinks",
+          "Family style",
+          "Free WiFi"
+        ],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795926389_MsJ2zamH.webp"
       },
       {
-        "sr_no": 4,
-        "title": "Hotel Facility #4",
-        "description": "",
-        "features": [],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134747_n3LK088H.webp"
+        "sr_no": 2,
+        "title": "Spice Traders",
+        "description": "Spice Traders is a modern Chinese dining experience inspired by the philosophies of China\u2019s Eight Great Cuisines. Designed as a social, high-energy space, it brings together bold, expressive flavors with inventive cocktails.",
+        "features": [
+          "Indoor and Outdoor seating",
+          "Full bar available",
+          "Wheelchair accessible",
+          "Smoking area"
+        ],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795927216_8cR5djCN.webp"
       },
       {
-        "sr_no": 5,
-        "title": "Hotel Facility #5",
-        "description": "",
-        "features": [],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134749_4bXPrlaG.webp"
-      },
-      {
-        "sr_no": 6,
-        "title": "Hotel Facility #6",
-        "description": "",
-        "features": [],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134750_0HxEkGJl.webp"
-      },
-      {
-        "sr_no": 7,
-        "title": "Hotel Facility #7",
-        "description": "",
-        "features": [],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/gallery_1787134751_g86qpxL1.webp"
+        "sr_no": 3,
+        "title": "The Kitchen Table",
+        "description": "The Kitchen Table is indoor and poolside all-day dining restaurant offering a mix of international classics, European and North Indian dishes, and contemporary Goan coastal flavors.  Serves breakfast, lunch, brunch, and dinner through live counter.",
+        "features": [
+          "Reservation required",
+          "Gluten free and Vegan options",
+          "Pool table",
+          "Indoor seating"
+        ],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_gallery\/facility_1795927827_DCmd31Oe.webp"
       }
     ],
     "amenities": [
       {
+        "sr_no": 1,
+        "title": "VITALITY Pool",
+        "description": "The Vitality Pool is a heated subterranean pool located inside AWAY\u00ae Spa. When you want to escape from the everyday hustle, it is your  paradise untouched. Sit against the massage showers while your body unfolds itself from the stress.",
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/amenities\/amenity_1795892339_JoLTSZlW.webp"
+      },
+      {
         "sr_no": 2,
-        "title": "Taj Garden",
-        "description": "Experience the beauty of Taj Garden, a peaceful place with lush greenery and a relaxing atmosphere. Experience the beauty of Taj Garden, a peaceful place with lush greenery and a relaxing atmosphere. Experience the beauty of Taj Garden, a peaceful pl",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/amenities\/amenity_1786627121_r330g2CW.webp"
+        "title": "AWAY Spa",
+        "description": "The AWAY Spa replaces the traditional spa vibes with an uber glam experience - 14,000  square feet of total relaxation, with each detail inspired by the great baths of Pompeii and a labyrinth of corridors leading to private rooms.",
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/amenities\/amenity_1795436693_fjr0Edba.webp"
       },
       {
-        "sr_no": 5,
-        "title": "Swimming Pool",
-        "description": "Enjoy a refreshing swim in our elegant pool, perfect for relaxation and leisure during stay.",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/amenities\/amenity_1786626925_GF7WBJ83.webp"
+        "sr_no": 3,
+        "title": "Great Room",
+        "description": "Great Room is 3600 sq. ft. primary indoor banquet and conference hall, hosting up to around 150 banquet-style or 250 guests depending on layout. Appropriate for interactive discussions and note-taking sessions for around 25 people.",
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/amenities\/amenity_1795436722_uudDPpKW.webp"
       },
       {
-        "sr_no": 5,
-        "title": "Fitness Center",
-        "description": "Stay active with modern fitness equipment and a well-equipped gym for your daily workout.",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/amenities\/amenity_1786627101_cbAU4Qli.webp"
-      },
-      {
-        "sr_no": 6,
-        "title": "Fine Dining",
-        "description": "Savor exquisite cuisine and elegant dining in a warm and inviting restaurant setting.",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/amenities\/amenity_1786626998_UyA4Szyn.webp"
-      },
-      {
-        "sr_no": 6,
-        "title": "Lounge & Bar",
-        "description": "Unwind with refreshing beverages and a sophisticated ambience at our elegant lounge and bar.",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/amenities\/amenity_1786627228_EMW6g1P2.webp"
-      },
-      {
-        "sr_no": 7,
-        "title": "Garden View Room",
-        "description": "Garden View Room: Relaxing room with elegant interiors, modern amenities, beautiful garden views.",
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/amenities\/amenity_1787134822_1vFrHnPk.webp"
+        "sr_no": 4,
+        "title": "FIT Gym",
+        "description": "The  FIT\u00ae Gym  fitness center includes equipment such as Cardiovascular Equipment, Free Weights, Strength Equipment, Treadmills, Cross Trainer, Exercise Cycle, Lat Pulldown, and Weight Machines.",
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/amenities\/amenity_1795893885_9KZ0JLDm.webp"
       }
     ],
     "room_info": [
       {
         "sr_no": 1,
-        "title": "Luxury Bathroom",
-        "description": "Refresh and relax in a premium bathroom featuring modern fixtures, elegant interiors, and quality amenities.",
+        "title": "The W Hotel",
+        "description": "W Goa is a 5-star luxury lifestyle resort on Vagator Beach in Bardez, Goa, operating under the W Hotels brand and Marriott International. It opened in December 2016 as the first W hotel in India and the brand's 50th property globally.",
         "specifications": [
-          "editinggg"
+          "Rooms - Contemporary luxury rooms with W-style interiors.",
+          "Chalets - More private, resort-style accommodation.",
+          "Villas - Spacious options for a more exclusive stay.",
+          "Suites - Premium accommodation with upgraded space and amenities."
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/room_infos\/amenity_1786626183_oTSVhfp6.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/room_infos\/room_info_1795928707_Sdf8X01K.webp"
       },
       {
-        "sr_no": 1,
-        "title": "Premium Room Comfort",
-        "description": "Relax in a beautifully designed room with elegant interiors, comfortable furnishings, and a peaceful ambience.",
+        "sr_no": 2,
+        "title": "The Architecture",
+        "description": "Set across 25 acres near Chapora Fort with architecture by Eco-ID and interiors by Design Wilkes, incorporating Goan and Portuguese-inspired elements alongside artwork by Subodh Kerkar. There are around  160 rooms, suites, chalets, and villas.",
         "specifications": [
-          "s"
+          "The resort's layout draws cues from the nearby 500 yeas old Portuguese fort.",
+          "Guestrooms, chalets, and villas  are arranged around landscaped courtyards.",
+          "Shaded verandahs, open terraces, and an open air lobby connect the resort with natural surroundings."
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/room_infos\/amenity_1786626286_vX5XrTdN.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/room_infos\/room_info_1795928528_pxAKSLgl.webp"
       },
       {
-        "sr_no": 1,
-        "title": "Elegant Living Space",
-        "description": "Unwind in a spacious seating area with comfortable furnishings and beautiful views from your room.",
+        "sr_no": 3,
+        "title": "The Location",
+        "description": "W Goa is located at Vagator  beach overlooking the Arabian Sea  and Chapora Fort in North Goa.\r\nAround 21 km from Manohar International Airport (Mopa) and 27 km from Dabolim Airport.",
         "specifications": [
-          "Noooo"
+          "Dream Beach - Relax along the Vagator shoreline and secluded Dream Beach cove.",
+          "Vagator Beach -  It is famous for dramatic red cliffs, vibrant nightlife and scenic sunset views.",
+          "Chapora Fort - Historic fort overlooking the coast and Chapora River right next to Vagator,",
+          "Anjuna Beach -  Known for trance and electronic music roots, sunset spots, and beachfront cafes."
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/room_infos\/amenity_1786626326_8o2WMzHY.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/room_infos\/room_info_1795979635_gq7tSmPI.webp"
       },
       {
-        "sr_no": 1,
-        "title": "In-Room Dining",
-        "description": "Enjoy delicious meals and refreshments in the comfort and privacy of your room.",
+        "sr_no": 4,
+        "title": "The Beach",
+        "description": "Vagator Beach is a scenic beach known for its red laterite cliffs, palm trees, and relaxed atmosphere It is divided into Big Vagator and Little Vagator (Ozran), sitting just below Chapora fort. It appeared in 1981 Bollywood film 'Ek Duje Ke Liye'",
         "specifications": [
-          "test"
+          "Just 1.2 km from W Hotel",
+          "Heart of North Goa\u2019s vibrant energy"
         ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/room_infos\/amenity_1786626248_PZMo0CLK.webp"
-      },
-      {
-        "sr_no": 1,
-        "title": "Luxury King Room",
-        "description": "Enjoy a spacious and elegantly furnished king room with premium bedding, stylish interiors, and modern comforts. Enjoy a spacious and elegantly furnished king room with premium bedding, stylish interiors, and modern comforts. its demo 250 characters.",
-        "specifications": [
-          "feture 1",
-          "feture 2",
-          "feture 3",
-          "feture 4"
-        ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/storage\/uploads\/room_infos\/amenity_1786626222_TgqFasce.webp"
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/room_infos\/room_info_1795980728_eGGKxM7A.webp"
       }
     ],
     "our_city": [
       {
         "sr_no": 1,
-        "title": "Marine Drive",
-        "description": "abcd",
-        "attractions": [
-          "abcde",
-          "qwo"
-        ],
-        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/our_city\/city_place_1789025752_cLHmVVGn.webp"
+        "title": "Panjim - The Capital City",
+        "description": "Panaji (also known as Panjim, or Nova Goa under Portuguese rule) is the capital of Goa, evolving from a small riverfront settlement on the Mandovi estuary into the administrative heart of the state. Following the Indian annexation of Goa in 1961, ending over four centuries of Portuguese rule, the city reverted to the name Panaji and became the capital of the Union Territory of Goa, Daman and Diu. When Goa became a full Indian state in 1987, Panaji remained its capital.",
+        "attractions": [],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/our_city\/city_place_1795977225_EXpQhBbU.webp"
+      },
+      {
+        "sr_no": 2,
+        "title": "Fontainhas - The historic Latin Quarter in Goa",
+        "description": "Fontainhas is Panjim's historic Latin Quarter in Goa, famous for its narrow, winding lanes and pastel painted Portuguese era houses with red tiled roofs and projecting balconies. Sitting between Altinho hill and Ourem Creek, it was laid out around 1770 by Ant\u00f3nio Jo\u00e3o de Sequeira and takes its name from a natural spring that once fed the area. Pastel yellow, blue, green, and ochre villas with wrought iron balconies, azulejo style nameplates, and quiet pedestrian lanes are reminiscent of Lisbon.",
+        "attractions": [],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/our_city\/city_place_1795977503_0LpSVDJb.webp"
+      },
+      {
+        "sr_no": 3,
+        "title": "Dona Paula",
+        "description": "Dona Paula is a scenic coastal neighborhood and viewpoint near Panaji situated where the Mandovi and Zuari rivers meet the Arabian Sea. It is known for its bay views, jetty, beach, and calm, central location between North and South Goa.\r\n A widely told local legend links the name to a tragic romance involving a Portuguese noblewoman and a local fisherman, though historians note this is folklore rather than documented history. This viewpoint and coastline has appeared in Bollywood film Singham.",
+        "attractions": [],
+        "image_url": "https:\/\/app.paxtvlauncher.com\/uploads\/our_city\/city_place_1795978357_TqR7I4In.webp"
       }
     ],
     "airports": {
       "primary": {
-        "name": "Chhatrapati Shivaji Maharaj International Airport",
-        "iata_code": "BOM",
-        "city": "Mumbai"
+        "name": "Manohar International Airport (Mopa)",
+        "iata_code": "GOX",
+        "city": "Goa"
       },
       "secondary": {
-        "name": "Navi Mumbai International Airport",
-        "iata_code": "NMI",
-        "city": "Mumbai"
+        "name": "Dabolim International Airport",
+        "iata_code": "GOI",
+        "city": "Goa"
       }
     }
   }
