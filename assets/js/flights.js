@@ -200,6 +200,8 @@ window.TVFlightsController = {
     this.flightPage = 1;
     this.flightFocusZone = "tabs";
     this.flightFocusIndex = 0;
+    this.flightDepartures = [];
+    this.flightArrivals = [];
     this.resolveConfiguredAirports();
     await this.loadFlightData(false);
   },

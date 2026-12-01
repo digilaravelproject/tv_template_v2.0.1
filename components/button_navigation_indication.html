@@ -1,0 +1,30 @@
+<!-- ============================================================
+     REUSABLE COMPONENT: BUTTON NAVIGATION INDICATION
+     TV Remote Keys Helper Bar
+     Usage:
+       1. Default (Flights): renders standard 4 TV remote key hints.
+       2. Custom on any screen: wrap with x-data="{ navHints: [{ key: '◄ ►', label: 'Navigate' }, ...] }"
+     ============================================================ -->
+<div x-data="{
+        get hints() {
+            return (typeof navHints !== 'undefined' && Array.isArray(navHints) && navHints.length)
+                ? navHints
+                : [
+                    { key: '◄ ►', label: 'Switch Tabs / Pages' },
+                    { key: '▲ ▼', label: 'Select Flight Rows' },
+                    { key: 'OK', label: 'Select / Refresh / Page' },
+                    { key: 'BACK', label: 'Exit to Menu' }
+                ];
+        }
+    }"
+    class="px-8 py-4 bg-black/80 border-t border-white/10 flex items-center justify-between text-lg font-bold text-slate-200 uppercase tracking-wider">
+    <div class="w-full flex items-center justify-between gap-8">
+        <template x-for="(hint, hIdx) in hints" :key="hIdx">
+            <span class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black"
+                      x-text="hint.key"></span>
+                <span x-text="hint.label"></span>
+            </span>
+        </template>
+    </div>
+</div>

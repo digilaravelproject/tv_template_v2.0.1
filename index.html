@@ -355,19 +355,26 @@
 
     </div>
 
-    <!-- Bottom Subtle Remote Hint Bar (No Clutter, Clean Placement) -->
-    <div class="mt-4 flex items-center gap-6 px-7 py-2 rounded-full bg-black/70 border border-amber-500/30 backdrop-blur-md shadow-lg">
-        <span class="text-xs font-bold text-slate-200 uppercase tracking-widest flex items-center gap-1.5">
-            <span class="text-amber-400 font-extrabold text-sm">▲</span> Focus Back
-        </span>
-        <span class="text-amber-500/50 font-bold">•</span>
-        <span class="text-xs font-bold text-slate-200 uppercase tracking-widest flex items-center gap-1.5">
-            <span class="text-amber-400 font-extrabold text-sm">◄ ►</span> Switch Slide
-        </span>
-        <span class="text-amber-500/50 font-bold">•</span>
-        <span class="text-xs font-bold text-slate-200 uppercase tracking-widest flex items-center gap-1.5">
-            <span class="text-amber-400 font-extrabold text-sm">▼</span> Scroll Content
-        </span>
+    <!-- Bottom Remote Navigation Indication Bar -->
+    <div class="mt-4 w-full max-w-[1640px] px-8 py-4 rounded-2xl bg-black/80 border border-white/10 backdrop-blur-md shadow-lg flex items-center justify-between text-lg font-bold text-slate-200 uppercase tracking-wider">
+        <div class="w-full flex items-center justify-between gap-8">
+            <span class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">▲</span>
+                <span>Focus Back</span>
+            </span>
+            <span class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">◄ ►</span>
+                <span>Switch Slide</span>
+            </span>
+            <span class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">▼</span>
+                <span>Scroll Content</span>
+            </span>
+            <span class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">BACK</span>
+                <span>Exit to Menu</span>
+            </span>
+        </div>
     </div>
 
 </div>
@@ -1964,56 +1971,69 @@
 
     <!-- Top Airport Header & Controller Bar -->
     <div
-        class="flex items-center justify-between bg-black/80 backdrop-blur-xl border-2 border-amber-500/50 rounded-2xl px-8 py-3 mb-3 shadow-[0_10px_30px_rgba(0,0,0,0.8),inset_0_0_15px_rgba(179,138,45,0.1)]">
-        <!-- Airport Title & Code -->
-        <div class="flex items-center space-x-4">
+        class="flex items-center justify-between gap-4 bg-black/80 backdrop-blur-xl border-2 border-amber-500/50 rounded-2xl px-6 py-3 mb-3 shadow-[0_10px_30px_rgba(0,0,0,0.8),inset_0_0_15px_rgba(179,138,45,0.1)]">
+        <!-- Airport Icon & Name / Switcher -->
+        <div class="flex items-center gap-4 min-w-0 flex-1">
             <div
-                class="w-12 h-12 rounded-xl bg-amber-400 text-black flex items-center justify-center font-black text-xl shadow-[0_0_20px_rgba(251,191,36,0.5)]">
+                class="w-11 h-11 rounded-xl bg-amber-400 text-black flex items-center justify-center font-black text-xl shadow-[0_0_20px_rgba(251,191,36,0.5)] flex-shrink-0">
                 <svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="currentColor">
                     <path
                         d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
                 </svg>
             </div>
-            <div>
-                <div class="flex items-center space-x-3">
-                    <span class="text-xl font-black text-white tracking-wide" x-text="currentAirportName"></span>
+
+            <!-- Single Airport (Not Switchable) -->
+            <template x-if="!secondaryAirportData">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="text-xl font-black text-white tracking-wide truncate" x-text="currentAirportName"></span>
                     <span
-                        class="font-mono font-black text-xs px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40"
+                        class="font-mono font-black text-xs px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 flex-shrink-0"
                         x-text="currentAirportIata"></span>
                 </div>
-                <p class="text-xs text-slate-400 flex items-center space-x-2 mt-0.5">
-                    <span>Live FIDS Terminal Schedule</span>
-                    <span>&bull;</span>
-                    <span>City: <strong class="text-slate-200" x-text="currentAirportCity"></strong></span>
-                </p>
-            </div>
-        </div>
+            </template>
 
-        <!-- Airport Switcher & Live Refresh Trigger -->
-        <div class="flex items-center space-x-3">
-            <!-- Secondary Airport Chip Switcher if available -->
+            <!-- Dual Airport Direct Name Toggle -->
             <template x-if="secondaryAirportData">
-                <div class="flex items-center bg-white/5 border border-white/10 rounded-xl p-1 space-x-1">
-                    <button id="flight-focus-toggle_primary" 
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button id="flight-focus-toggle_primary"
                         @click="switchAirportSlot('primary')"
                         @mouseenter="flightFocusZone = 'header'; flightFocusIndex = 0; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer" :class="[
-                                activeAirportSlot === 'primary' ? 'bg-amber-400 text-black shadow-md font-black' : 'text-slate-300 hover:text-white',
-                                (flightFocusZone === 'header' && flightFocusIndex === 0) ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : ''
+                        @focus="flightFocusZone = 'header'; flightFocusIndex = 0; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
+                        class="px-5 py-2.5 rounded-xl border flex items-center gap-3 transition-all cursor-pointer outline-none focus:outline-none min-w-0"
+                        :class="[
+                                (flightFocusZone === 'header' && flightFocusIndex === 0)
+                                    ? 'bg-amber-400 text-black border-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.75)] scale-[1.02]'
+                                    : (activeAirportSlot === 'primary' ? 'bg-amber-400/15 text-amber-300 border-amber-400/50' : 'bg-white/5 text-slate-300 border-white/10 hover:text-white')
                             ]">
-                        <span x-text="(primaryAirportData ? primaryAirportData.iata_code : '') || 'Primary'"></span>
+                        <span class="text-lg font-black tracking-wide truncate max-w-[420px]"
+                            x-text="(primaryAirportData ? (primaryAirportData.airport_name || primaryAirportData.name || primaryAirportData.iata_code) : '') || 'Primary Airport'"></span>
+                        <span class="font-mono font-black text-sm px-2.5 py-0.5 rounded-md flex-shrink-0"
+                            :class="(flightFocusZone === 'header' && flightFocusIndex === 0) ? 'bg-black/20 text-black' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'"
+                            x-text="(primaryAirportData ? primaryAirportData.iata_code : '') || 'PRI'"></span>
                     </button>
-                    <button id="flight-focus-toggle_secondary" 
+
+                    <button id="flight-focus-toggle_secondary"
                         @click="switchAirportSlot('secondary')"
                         @mouseenter="flightFocusZone = 'header'; flightFocusIndex = 1; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer" :class="[
-                                activeAirportSlot === 'secondary' ? 'bg-amber-400 text-black shadow-md font-black' : 'text-slate-300 hover:text-white',
-                                (flightFocusZone === 'header' && flightFocusIndex === 1) ? 'ring-2 ring-amber-400 ring-offset-2 ring-offset-black' : ''
+                        @focus="flightFocusZone = 'header'; flightFocusIndex = 1; (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
+                        class="px-5 py-2.5 rounded-xl border flex items-center gap-3 transition-all cursor-pointer outline-none focus:outline-none min-w-0"
+                        :class="[
+                                (flightFocusZone === 'header' && flightFocusIndex === 1)
+                                    ? 'bg-amber-400 text-black border-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.75)] scale-[1.02]'
+                                    : (activeAirportSlot === 'secondary' ? 'bg-amber-400/15 text-amber-300 border-amber-400/50' : 'bg-white/5 text-slate-300 border-white/10 hover:text-white')
                             ]">
-                        <span x-text="(secondaryAirportData ? secondaryAirportData.iata_code : '') || 'Secondary'"></span>
+                        <span class="text-lg font-black tracking-wide truncate max-w-[420px]"
+                            x-text="(secondaryAirportData ? (secondaryAirportData.airport_name || secondaryAirportData.name || secondaryAirportData.iata_code) : '') || 'Secondary Airport'"></span>
+                        <span class="font-mono font-black text-sm px-2.5 py-0.5 rounded-md flex-shrink-0"
+                            :class="(flightFocusZone === 'header' && flightFocusIndex === 1) ? 'bg-black/20 text-black' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'"
+                            x-text="(secondaryAirportData ? secondaryAirportData.iata_code : '') || 'SEC'"></span>
                     </button>
                 </div>
             </template>
+        </div>
+
+        <!-- Live Refresh Trigger -->
+        <div class="flex items-center space-x-3 flex-shrink-0">
 
             <!-- Last Updated Timestamp Badge (Single Clean Horizontal Line) -->
             <div
