@@ -29,6 +29,12 @@ function tvApp() {
     // Shared Info Panel State
     infoSlideIndex: 0,
     infoSlideTimer: null,
+    // Local & LAN Videos State
+    videosList: [],
+    videosLoading: false,
+    activeVideoFocusIndex: 0,
+    activePlayingVideo: null,
+    isVideoPaused: false,
     // Applications & OTT Apps Controller Module
     ...window.TVAppsController || {},
     // Screen Cast Controller Module
@@ -425,7 +431,15 @@ function tvApp() {
           if (Array.isArray(cloned.sub_menus) && cloned.sub_menus.length > 0) {
             cloned.sub_menus = this.filterActiveMenus(cloned.sub_menus);
             if (cloned.id === "hotel_menu") {
-              const order = { room_info: 1, amenities: 2, hotel_info: 3 };
+              if (!cloned.sub_menus.some((s) => s.id === "videos")) {
+                cloned.sub_menus.push({
+                  id: "videos",
+                  name: "Videos",
+                  icon: "assets/images/icons/hotelinfo.png",
+                  status: "show"
+                });
+              }
+              const order = { room_info: 1, amenities: 2, hotel_info: 3, videos: 4 };
               cloned.sub_menus.sort((a, b) => {
                 const oA = order[a.id] || 99;
                 const oB = order[b.id] || 99;
@@ -700,6 +714,8 @@ function tvApp() {
             this.openSettingsAuth();
           } else if (["flights", "flight"].includes(viewId)) {
             this.openFlights();
+          } else if (targetView === "videos") {
+            this.openVideosView();
           }
         }
       } catch (e) {
@@ -757,6 +773,10 @@ function tvApp() {
     goBack() {
       var _a;
       try {
+        if (this.currentView === "videos" && this.activePlayingVideo) {
+          this.closeVideoPlayer();
+          return;
+        }
         this.stopInfoAutoSlide();
         if (["settings", "admin"].includes(this.currentView)) {
           this.settingsStep = "auth";
@@ -1124,6 +1144,9 @@ function tvApp() {
         if (["flights", "flight"].includes(this.currentView)) {
           if (typeof this.handleFlightKeyNavigation === "function" && this.handleFlightKeyNavigation(e)) return;
         }
+        if (this.currentView === "videos") {
+          if (this.handleVideosGridNavigation(e)) return;
+        }
         if (TVRemoteManager.matches(e, "BACK") || e.keyCode === 461 || e.which === 461) {
           e.preventDefault();
           this.goBack();
@@ -1197,6 +1220,137 @@ function tvApp() {
       } catch (err) {
         console.warn("[TVApp] handleGlobalKeys error:", err);
       }
+    },
+    // --- LOCAL & LAN VIDEOS CONTROLLER ---
+    async openVideosView() {
+      this.videosLoading = true;
+      this.activePlayingVideo = null;
+      this.activeVideoFocusIndex = 0;
+      try {
+        if (window.flutterBridge && typeof window.flutterBridge.getLocalVideos === "function") {
+          const list = await window.flutterBridge.getLocalVideos();
+          this.videosList = Array.isArray(list) ? list : [];
+        } else {
+          this.videosList = [];
+        }
+      } catch (e) {
+        this.videosList = [];
+      } finally {
+        this.videosLoading = false;
+        this.focusCurrentVideo();
+      }
+    },
+    focusCurrentVideo() {
+      const nextTick = typeof this.$nextTick === "function" ? this.$nextTick.bind(this) : (fn) => setTimeout(fn, 0);
+      nextTick(() => {
+        const el = document.getElementById(`video_card_${this.activeVideoFocusIndex}`);
+        if (el) {
+          el.focus();
+          el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    },
+    openVideoPlayer(video) {
+      if (!video || !video.url) return;
+      this.activePlayingVideo = video;
+      this.isVideoPaused = false;
+      const nextTick = typeof this.$nextTick === "function" ? this.$nextTick.bind(this) : (fn) => setTimeout(fn, 0);
+      nextTick(() => {
+        const el = document.getElementById("hotel-video-player");
+        if (el) {
+          el.src = video.url;
+          el.play().catch(() => {});
+        }
+      });
+    },
+    closeVideoPlayer() {
+      const el = document.getElementById("hotel-video-player");
+      if (el) {
+        try {
+          el.pause();
+          el.removeAttribute("src");
+          el.load();
+        } catch (_) {}
+      }
+      this.activePlayingVideo = null;
+      this.isVideoPaused = false;
+      this.focusCurrentVideo();
+    },
+    toggleVideoPlayPause() {
+      const el = document.getElementById("hotel-video-player");
+      if (!el) return;
+      if (el.paused) {
+        el.play().catch(() => {});
+        this.isVideoPaused = false;
+      } else {
+        el.pause();
+        this.isVideoPaused = true;
+      }
+    },
+    handleVideosGridNavigation(e) {
+      if (this.activePlayingVideo) {
+        if (TVRemoteManager.matches(e, "BACK")) {
+          e.preventDefault();
+          this.closeVideoPlayer();
+          return true;
+        }
+        if (TVRemoteManager.matches(e, "ENTER")) {
+          e.preventDefault();
+          this.toggleVideoPlayPause();
+          return true;
+        }
+        return false;
+      }
+      const total = this.videosList.length;
+      const cols = 3;
+      if (TVRemoteManager.matches(e, "LEFT")) {
+        e.preventDefault();
+        if (this.activeVideoFocusIndex % cols > 0) {
+          this.activeVideoFocusIndex -= 1;
+          this.focusCurrentVideo();
+        }
+        return true;
+      }
+      if (TVRemoteManager.matches(e, "RIGHT")) {
+        e.preventDefault();
+        if (this.activeVideoFocusIndex % cols < cols - 1 && this.activeVideoFocusIndex + 1 < total) {
+          this.activeVideoFocusIndex += 1;
+          this.focusCurrentVideo();
+        }
+        return true;
+      }
+      if (TVRemoteManager.matches(e, "UP")) {
+        e.preventDefault();
+        if (this.activeVideoFocusIndex - cols >= 0) {
+          this.activeVideoFocusIndex -= cols;
+          this.focusCurrentVideo();
+        } else {
+          const backBtn = document.getElementById("tv-header-back-btn");
+          if (backBtn) backBtn.focus();
+        }
+        return true;
+      }
+      if (TVRemoteManager.matches(e, "DOWN")) {
+        e.preventDefault();
+        if (document.activeElement === document.getElementById("tv-header-back-btn")) {
+          document.getElementById("tv-header-back-btn").blur();
+          this.focusCurrentVideo();
+          return true;
+        }
+        if (this.activeVideoFocusIndex + cols < total) {
+          this.activeVideoFocusIndex += cols;
+          this.focusCurrentVideo();
+        }
+        return true;
+      }
+      if (TVRemoteManager.matches(e, "ENTER")) {
+        e.preventDefault();
+        if (total > 0 && this.videosList[this.activeVideoFocusIndex]) {
+          this.openVideoPlayer(this.videosList[this.activeVideoFocusIndex]);
+        }
+        return true;
+      }
+      return false;
     },
     // --- BACKGROUND SLIDESHOW ---
     startSlider() {

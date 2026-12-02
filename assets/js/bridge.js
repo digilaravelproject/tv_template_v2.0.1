@@ -603,6 +603,26 @@ window.loadLocalJson = function(url) {
     async getApps() {
       return this.getInstalledApps();
     },
+    async getLocalVideos() {
+      try {
+        if (isFlutterAvailable()) {
+          return await callNative("getLocalVideos", [], 15000);
+        }
+        return [];
+      } catch (e) {
+        return [];
+      }
+    },
+    async setLanVideoUrl(url) {
+      try {
+        if (isFlutterAvailable()) {
+          return await callNative("setLanVideoUrl", [url || ""]);
+        }
+        return { success: false };
+      } catch (e) {
+        return { success: false };
+      }
+    },
     async getTvInputs() {
       try {
         if (isFlutterAvailable()) {

@@ -22,6 +22,12 @@ window.MENU_DATA = [
         "name": "Bar & Restaurant",
         "icon": "assets/images/icons/restaurants.png",
         "status": "show"
+      },
+      {
+        "id": "videos",
+        "name": "Videos",
+        "icon": "assets/images/icons/hotelinfo.png",
+        "status": "show"
       }
     ]
   },

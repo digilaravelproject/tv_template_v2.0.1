@@ -1,8 +1,8 @@
 {
   "status": true,
   "message": "Template version details fetched successfully.",
-  "server_time": "2026-12-01T12:03:22+05:30",
-  "timestamp": 1796106802439,
+  "server_time": "2026-12-01T16:04:39+05:30",
+  "timestamp": 1796121279800,
   "timezone": "Asia\/Kolkata",
   "utc_offset_seconds": 19800,
   "data": {
@@ -14,10 +14,10 @@
     },
     "template": {
       "template_id": 2,
-      "latest_version": "15.5",
-      "old_version": null,
-      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v15_5_1796050113.zip",
-      "uploaded_at": "2026-11-30T20:18:35+05:30",
+      "latest_version": "16.5",
+      "old_version": "16.0",
+      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v16_5_1796120789.zip",
+      "uploaded_at": "2026-12-01T15:56:31+05:30",
       "is_update_available": false
     },
     "device": {
@@ -47,7 +47,8 @@
       "media": {
         "logo_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_logos\/logo_1795864080_dfDBf48L.webp",
         "cover_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_images\/cover_1795863925_VIxIZgeZ.webp",
-        "slider_images": []
+        "slider_images": [],
+        "background_video": "https:\/\/youtu.be\/17al4boOlOA"
       },
       "active_plan": {
         "plan_name": "Premium Plan",
@@ -57,10 +58,10 @@
       }
     },
     "guest_info": {
-      "name": "Milind Kulkarni",
-      "mobile_number": "9821513611",
-      "check_in_datetime": "2026-11-29T20:48:00+05:30",
-      "check_out_datetime": "2026-12-03T20:49:00+05:30"
+      "name": "Sameer Darekar",
+      "mobile_number": "986578778",
+      "check_in_datetime": "2026-12-01T10:02:00+05:30",
+      "check_out_datetime": "2026-12-04T10:03:00+05:30"
     },
     "active_ott": [
       {
