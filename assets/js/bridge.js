@@ -623,6 +623,16 @@ window.loadLocalJson = function(url) {
         return { success: false };
       }
     },
+    async launchPromoChannels(payload) {
+      try {
+        if (isFlutterAvailable()) {
+          return await callNative("launchPromoChannels", [payload || {}], 3600000);
+        }
+        return { launchLiveTv: true };
+      } catch (e) {
+        return { launchLiveTv: true };
+      }
+    },
     async getTvInputs() {
       try {
         if (isFlutterAvailable()) {

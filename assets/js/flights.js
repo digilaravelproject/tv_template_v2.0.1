@@ -529,7 +529,7 @@ window.TVFlightsController = {
       return m ? `${m[1].toUpperCase()} ${m[2]}` : s;
     };
     const formatTerminal = (val) => {
-      if (!val) return "T2";
+      if (!val) return "-";
       const s = String(val).trim();
       return s.toUpperCase().startsWith("T") ? s.toUpperCase() : "T" + s;
     };
@@ -621,12 +621,9 @@ window.TVFlightsController = {
     }
     const paginatedRows = this.getPaginatedFlights();
     const totalPages = this.getTotalFlightPages();
-    const backBtn = document.getElementById("tv-header-back-btn");
     if (TVRemoteManager.matches(e, "UP")) {
       e.preventDefault();
-      if (this.flightFocusZone === "header_back") {
-        return true;
-      } else if (this.flightFocusZone === "pagination") {
+      if (this.flightFocusZone === "pagination") {
         this.flightFocusZone = "rows";
         this.flightFocusIndex = Math.max(0, paginatedRows.length - 1);
       } else if (this.flightFocusZone === "rows") {
@@ -640,8 +637,7 @@ window.TVFlightsController = {
         this.flightFocusZone = "header";
         this.flightFocusIndex = this.secondaryAirportData ? 2 : 0;
       } else if (this.flightFocusZone === "header") {
-        this.flightFocusZone = "header_back";
-        if (backBtn) backBtn.focus();
+        return true;
       }
       return true;
     }

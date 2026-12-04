@@ -161,29 +161,19 @@
                 </div>
             </div>
         </template>
-
-        <!-- Compact Pill Back Button on Sub-Pages -->
-        <template x-if="currentView !== 'home'">
-            <button id="tv-header-back-btn"
-                    tabindex="0"
-                    @click="goBack()"
-                    @focus="onHeaderBackFocus()"
-                    @keydown.down="onHeaderBackDown($event)"
-                    class="group flex items-center justify-center space-x-2 px-5 py-2 rounded-full bg-black/80 border border-amber-500/50 text-slate-200 hover:bg-amber-400 hover:border-amber-400 hover:text-black hover:shadow-[0_0_15px_rgba(255,199,0,0.6)] focus:bg-amber-400 focus:border-amber-400 focus:text-black focus:shadow-[0_0_20px_rgba(255,199,0,0.8)] focus:scale-105 transition-all duration-300 outline-none cursor-pointer backdrop-blur-md">
-                <span class="text-xl font-black leading-none">←</span>
-                <span class="text-lg font-bold tracking-widest uppercase leading-none" 
-                      x-text="t('back', t('previous', 'BACK')).toUpperCase()">BACK</span>
-            </button>
-        </template>
     </div>
 
-    <!-- MIDDLE: Centered Hotel Logo (Always Visible on all pages) -->
-    <div class="flex items-center justify-center flex-1 px-8">
+    <!-- MIDDLE: Centered Hotel Logo & Sub-Page Heading (Always Visible) -->
+    <div class="flex flex-col items-center justify-center flex-1 px-8">
         <template x-if="hotelLogo">
             <img :src="hotelLogo" alt="Hotel Logo" 
                  loading="lazy" decoding="async"
                  class="max-h-24 max-w-[360px] w-auto object-contain filter drop-shadow-2xl transition-all duration-500"
                  onerror="this.style.display='none'">
+        </template>
+        <template x-if="currentView !== 'home'">
+            <h1 class="mt-2 text-[32px] font-black uppercase tracking-[0.25em] text-amber-400 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)] leading-tight text-center"
+                x-text="['hotel_info', 'room_info', 'amenities', 'our_city', 'ourcity'].includes(currentView) ? getInfoPanelTitle() : (['flights', 'flight'].includes(currentView) ? 'FLIGHTS' : (currentView === 'weather' ? 'WEATHER' : (['language', 'languages'].includes(currentView) ? 'LANGUAGE' : (['apps', 'applications'].includes(currentView) ? 'APPLICATIONS' : ''))))"></h1>
         </template>
     </div>
 
@@ -220,79 +210,15 @@
 </div>
         </div>
 
-        <!-- Videos 3-Column Grid & 16:9 Player Modal -->
-        <div x-cloak x-show="currentView === 'videos'"
-             x-transition:enter="transition ease-out duration-300"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100"
-             class="w-full flex-1 flex flex-col items-center justify-start px-14 pb-8 select-none relative z-20 font-sans">
-
-            <div class="mb-5 text-center">
-                <h1 class="text-[36px] font-black uppercase tracking-[0.25em] text-amber-400 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
-                    HOTEL VIDEOS
-                </h1>
-            </div>
-
-            <div class="w-full max-w-[1640px] flex-1 rounded-3xl border-2 border-amber-500/60 bg-gradient-to-br from-[#121212]/95 via-[#0c0c0c]/95 to-black/95 p-7 shadow-2xl backdrop-blur-2xl flex flex-col justify-between overflow-hidden">
-                <!-- Loading -->
-                <div x-show="videosLoading" class="flex-1 flex items-center justify-center text-amber-300 text-2xl font-bold">
-                    Scanning Videos...
-                </div>
-
-                <!-- Empty State -->
-                <div x-show="!videosLoading && videosList.length === 0" class="flex-1 flex flex-col items-center justify-center text-center space-y-3">
-                    <div class="text-5xl">🎬</div>
-                    <h3 class="text-2xl font-bold text-white">No Videos Found</h3>
-                    <p class="text-slate-400 text-base">Place .mp4 / .mkv files in <span class="text-amber-300 font-mono">/sdcard/HotelVideos/</span> or configure Hotel LAN Server.</p>
-                </div>
-
-                <!-- 3-Column Videos Grid -->
-                <div x-show="!videosLoading && videosList.length > 0"
-                     class="flex-1 grid grid-cols-3 gap-6 overflow-y-auto p-2 no-scrollbar content-start max-h-[640px]">
-                    <template x-for="(vid, idx) in videosList" :key="vid.url || idx">
-                        <div @click="openVideoPlayer(vid)"
-                             @mouseenter="activeVideoFocusIndex = idx"
-                             @focus="activeVideoFocusIndex = idx"
-                             tabindex="0"
-                             :id="`video_card_${idx}`"
-                             class="rounded-2xl overflow-hidden border-2 cursor-pointer transition-all duration-200 outline-none bg-black/60 flex flex-col"
-                             :class="activeVideoFocusIndex === idx ? 'border-amber-400 shadow-[0_0_30px_rgba(255,215,0,0.75)] scale-[1.03] z-20' : 'border-white/15 hover:border-amber-500/50'">
-                            <div class="relative w-full aspect-video bg-slate-900 overflow-hidden">
-                                <video :src="vid.url + '#t=2.0'" preload="metadata" muted playsinline
-                                       class="w-full h-full object-cover pointer-events-none"></video>
-                                <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
-                                    <div class="w-14 h-14 rounded-full bg-amber-400/90 text-black flex items-center justify-center text-2xl font-black shadow-lg">▶</div>
-                                </div>
-                            </div>
-                            <div class="px-4 py-3 bg-black/80 border-t border-white/10">
-                                <p class="text-base font-bold truncate"
-                                   :class="activeVideoFocusIndex === idx ? 'text-amber-300' : 'text-white'"
-                                   x-text="vid.name"></p>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-            </div>
-
-            <!-- 16:9 Fullscreen Video Player Modal -->
-            <div x-show="activePlayingVideo !== null" x-cloak
-                 class="absolute inset-0 z-[100] bg-black/95 flex flex-col items-center justify-center p-10">
-                <div class="w-full max-w-[1600px] aspect-video rounded-2xl overflow-hidden border-2 border-amber-400/70 bg-black relative shadow-2xl">
-                    <video id="hotel-video-player" playsinline controls
-                           class="w-full h-full object-contain bg-black"></video>
-                    <div x-show="isVideoPaused"
-                         class="absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none">
-                        <div class="px-8 py-4 rounded-2xl bg-black/80 border border-amber-400 text-amber-300 text-2xl font-black uppercase tracking-widest">
-                            PAUSED — PRESS OK TO RESUME
-                        </div>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center gap-8 text-slate-300 text-base font-bold uppercase tracking-wider">
-                    <span>OK: Play / Pause</span>
-                    <span>BACK: Close Player</span>
-                </div>
-            </div>
+        <!-- Live TV Fullscreen Promo Video Player (No Pause/Resume, Next/Prev, Auto-Launch Live TV) -->
+        <div x-show="liveTvPromoActive" x-cloak
+             style="position: fixed; inset: 0; z-index: 9999; background: #000;"
+             class="flex items-center justify-center">
+            <video id="livetv-promo-player" playsinline
+                   poster="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs="
+                   class="w-full h-full object-cover bg-black"></video>
         </div>
+
 
         <!-- Shared Info Panel Component (Hotel Info, Room Info, Amenities, Our City) -->
 <!-- ============================================================
@@ -304,12 +230,6 @@
      x-transition:enter-start="opacity-0 scale-95"
      x-transition:enter-end="opacity-100 scale-100"
      class="w-full flex-1 flex flex-col items-center justify-start px-14 pb-8 select-none relative z-20 font-sans">
-
-    <!-- Centered Golden Page Title -->
-    <div class="mb-5 text-center">
-        <h1 class="text-[36px] font-black uppercase tracking-[0.25em] text-amber-400 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]"
-            x-text="getInfoPanelTitle()"></h1>
-    </div>
 
     <!-- 2-Column Info Panel Container (1640px Max Width) -->
     <div class="w-full max-w-[1640px] flex-1 flex gap-7 items-stretch max-h-[750px]">
@@ -1079,14 +999,14 @@
                     <!-- Metric 2: HUMIDITY -->
                     <div class="rounded-2xl border border-amber-500/30 bg-black/60 p-4 flex items-center justify-between">
                         <div class="flex flex-col justify-between h-full">
-                            <span class="text-[11px] font-black uppercase tracking-widest text-slate-400">HUMIDITY</span>
+                            <span class="text-sm font-black uppercase tracking-widest text-slate-300">HUMIDITY</span>
                             <div>
                                 <div class="text-4xl font-black text-white my-0.5"
                                      x-text="weatherData.current.humidity !== null ? weatherData.current.humidity + '%' : '--'"></div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">MOISTURE LEVEL</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">MOISTURE LEVEL</span>
                             </div>
                         </div>
-                        <!-- Circular Gauge SVG -->
+                        <!-- Circular Gauge SVG + Crisp Droplet SVG -->
                         <div class="w-16 h-16 relative flex items-center justify-center">
                             <svg viewBox="0 0 36 36" class="w-16 h-16 -rotate-90">
                                 <path class="text-white/10" stroke-width="3.5" stroke="currentColor" fill="none"
@@ -1095,34 +1015,32 @@
                                       :stroke-dasharray="(weatherData.current.humidity || 0) + ', 100'"
                                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                             </svg>
-                            <span class="absolute text-lg">💧</span>
+                            <svg viewBox="0 0 24 24" class="w-6 h-6 absolute text-sky-400" fill="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
                         </div>
                     </div>
 
                     <!-- Metric 3: WIND -->
                     <div class="rounded-2xl border border-amber-500/30 bg-black/60 p-4 flex items-center justify-between">
                         <div class="flex flex-col justify-between h-full">
-                            <span class="text-[11px] font-black uppercase tracking-widest text-slate-400">WIND</span>
+                            <span class="text-sm font-black uppercase tracking-widest text-slate-300">WIND</span>
                             <div>
                                 <div class="text-4xl font-black text-white my-0.5 flex items-baseline gap-1.5">
                                     <span x-text="weatherData.current.wind !== null ? weatherData.current.wind : '--'"></span>
                                     <span class="text-base font-black text-amber-400">KM/H</span>
                                 </div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">VELOCITY FEED</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">VELOCITY FEED</span>
                             </div>
                         </div>
-                        <!-- Compass SVG -->
+                        <!-- Windsock SVG -->
                         <div class="w-16 h-16 flex items-center justify-center">
                             <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none">
-                                <circle cx="32" cy="32" r="28" stroke="rgba(251,191,36,0.4)" stroke-width="2" fill="rgba(0,0,0,0.5)"/>
-                                <circle cx="32" cy="32" r="20" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-                                <text x="32" y="11" text-anchor="middle" fill="#fbbf24" font-size="7" font-weight="900" font-family="sans-serif">N</text>
-                                <text x="32" y="59" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="sans-serif">S</text>
-                                <text x="56" y="34" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="sans-serif">E</text>
-                                <text x="8" y="34" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="6" font-family="sans-serif">W</text>
-                                <polygon points="32,15 29,32 32,29 35,32" fill="#fbbf24"/>
-                                <polygon points="32,49 35,32 32,35 29,32" fill="rgba(255,255,255,0.3)"/>
-                                <circle cx="32" cy="32" r="2.5" fill="#fbbf24"/>
+                                <line x1="14" y1="10" x2="14" y2="56" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="14" cy="10" r="2.5" fill="#fbbf24"/>
+                                <path d="M16 14 L52 19 L50 31 L16 34 Z" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="2.2" stroke-linejoin="round"/>
+                                <line x1="27" y1="15.5" x2="26.5" y2="33" stroke="#fbbf24" stroke-width="2.2"/>
+                                <line x1="39" y1="17.2" x2="38" y2="32" stroke="#fbbf24" stroke-width="2.2"/>
                             </svg>
                         </div>
                     </div>
@@ -1130,7 +1048,7 @@
                     <!-- Metric 4: AIR QUALITY -->
                     <div class="rounded-2xl border border-amber-500/30 bg-black/60 p-4 flex flex-col justify-between">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-black uppercase tracking-widest text-slate-400">AIR QUALITY</span>
+                            <span class="text-sm font-black uppercase tracking-widest text-slate-300">AIR QUALITY</span>
                             <template x-if="weatherData.current.aqi !== null">
                                 <span class="text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-lg border"
                                       :class="getAqiInfo(weatherData.current.aqi).bgClass + ' ' + getAqiInfo(weatherData.current.aqi).textClass"
@@ -1140,13 +1058,9 @@
                         <div class="my-2">
                             <div class="text-4xl font-black text-amber-300 tracking-tight"
                                  x-text="weatherData.current.aqi !== null ? ('AQI ' + weatherData.current.aqi) : 'N/A'"></div>
-                            <div class="w-full h-3 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 mt-3 shadow-inner"></div>
                         </div>
-                        <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div class="text-xs font-bold text-slate-300 uppercase tracking-wider">
                             <span>Air Quality Index</span>
-                            <span class="text-emerald-400">Good</span>
-                            <span class="text-amber-400">Moderate</span>
-                            <span class="text-rose-400">Poor</span>
                         </div>
                     </div>
 
@@ -1203,26 +1117,6 @@
                             </div>
                         </div>
                     </template>
-                </div>
-            </div>
-
-            <!-- ══════════════════════════════════════════
-                 4. BOTTOM NAVIGATION HINT BAR
-                 ══════════════════════════════════════════ -->
-            <div class="flex items-center justify-between pt-2 border-t border-amber-500/20 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                <div class="flex items-center gap-4">
-                    <span class="flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono text-[9px]">OK</span>
-                        <span>Refresh Weather</span>
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="px-2 py-0.5 rounded bg-white/10 text-white font-mono text-[9px]">BACK</span>
-                        <span>Exit to Menu</span>
-                    </span>
-                </div>
-                <div>
-                    <span>City: </span>
-                    <span class="text-amber-400 font-black" x-text="weatherCity || 'Mumbai'"></span>
                 </div>
             </div>
 
@@ -2097,38 +1991,7 @@
         </div>
 
         <!-- Live Refresh Trigger -->
-        <div class="flex items-center space-x-3 flex-shrink-0">
-
-            <!-- Last Updated Timestamp Badge (Single Clean Horizontal Line) -->
-            <div
-                class="flex items-center space-x-2.5 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300 shadow-xs">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-slate-400 font-sans font-bold uppercase tracking-wider text-2xs">Last Synced:</span>
-                <span class="text-amber-300 font-black text-sm" x-text="flightLastUpdated || 'Just Now'"></span>
-            </div>
-
-            <!-- Manual Refresh Action Button (Crystal Clear Text & Dynamic Active Colors) -->
-            <button id="flight-focus-btn_refresh" 
-                @click="refreshFlights()"
-                @mouseenter="flightFocusZone = 'header'; flightFocusIndex = (secondaryAirportData ? 2 : 0); (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                @focus="flightFocusZone = 'header'; flightFocusIndex = (secondaryAirportData ? 2 : 0); (document.getElementById('tv-header-back-btn') && document.getElementById('tv-header-back-btn').blur());"
-                class="px-5 py-2 rounded-xl border flex items-center space-x-2 transition-all cursor-pointer font-black text-xs tracking-wider uppercase shadow-md"
-                :class="[
-                        (flightFocusZone === 'header' && ((secondaryAirportData && flightFocusIndex === 2) || (!secondaryAirportData && flightFocusIndex === 0))) 
-                            ? '!bg-amber-400 !text-black border-amber-300 shadow-[0_0_25px_rgba(251,191,36,0.8)] scale-105' 
-                            : 'bg-amber-400/15 text-amber-300 border-amber-400/40 hover:bg-amber-400 hover:text-black hover:border-amber-400',
-                        isFlightRefreshing ? 'opacity-50 pointer-events-none' : ''
-                    ]">
-                <!-- Refresh SVG Icon -->
-                <svg class="w-4 h-4 flex-shrink-0" :class="{ 'animate-spin': isFlightRefreshing }" fill="none"
-                    stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span class="font-extrabold tracking-wide"
-                    x-text="isFlightRefreshing ? 'SYNCING...' : 'REFRESH'"></span>
-            </button>
-        </div>
+        <div class="flex items-center space-x-3 flex-shrink-0"></div>
     </div>
 
     <!-- Departures / Arrivals Flight Board Container (Strict Zero Scrollbar) -->
@@ -2173,14 +2036,35 @@
                 </button>
             </div>
 
-            <div class="flex items-center space-x-3 text-xs font-bold text-slate-400">
-                <span class="inline-flex items-center">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
-                    Live Radar Feed
-                </span>
-                <span>&bull;</span>
-                <span class="font-mono text-slate-300"
-                    x-text="`${getCurrentFlightList().length} Flights Scheduled`"></span>
+            <div class="flex items-center space-x-3 flex-shrink-0">
+                <!-- Last Updated Timestamp Badge -->
+                <div
+                    class="flex items-center space-x-2.5 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300 shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-slate-400 font-sans font-bold uppercase tracking-wider text-2xs">Last Synced:</span>
+                    <span class="text-amber-300 font-black text-sm" x-text="flightLastUpdated || 'Just Now'"></span>
+                </div>
+
+                <!-- Manual Refresh Action Button -->
+                <button id="flight-focus-btn_refresh" 
+                    @click="refreshFlights()"
+                    @mouseenter="flightFocusZone = 'header'; flightFocusIndex = (secondaryAirportData ? 2 : 0);"
+                    @focus="flightFocusZone = 'header'; flightFocusIndex = (secondaryAirportData ? 2 : 0);"
+                    class="px-5 py-2 rounded-xl border flex items-center space-x-2 transition-all cursor-pointer font-black text-xs tracking-wider uppercase shadow-md"
+                    :class="[
+                            (flightFocusZone === 'header' && ((secondaryAirportData && flightFocusIndex === 2) || (!secondaryAirportData && flightFocusIndex === 0))) 
+                                ? '!bg-amber-400 !text-black border-amber-300 shadow-[0_0_25px_rgba(251,191,36,0.8)] scale-105' 
+                                : 'bg-amber-400/15 text-amber-300 border-amber-400/40 hover:bg-amber-400 hover:text-black hover:border-amber-400',
+                            isFlightRefreshing ? 'opacity-50 pointer-events-none' : ''
+                        ]">
+                    <svg class="w-4 h-4 flex-shrink-0" :class="{ 'animate-spin': isFlightRefreshing }" fill="none"
+                        stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span class="font-extrabold tracking-wide"
+                        x-text="isFlightRefreshing ? 'SYNCING...' : 'REFRESH'"></span>
+                </button>
             </div>
         </div>
 
@@ -2252,7 +2136,7 @@
                             <div class="col-span-1 text-center">
                                 <span class="font-mono font-black text-slate-100 shadow-xs"
                                     style="font-size: 18px; padding: 4px 14px; border-radius: 10px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); display: inline-block;"
-                                    x-text="flight.terminal || 'T2'"></span>
+                                    x-text="flight.terminal || '-'"></span>
                             </div>
 
                             <!-- Live Flight Status Badge (Centered, Inward from edge) -->
@@ -2359,10 +2243,6 @@
                 <span class="flex items-center gap-3">
                     <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">▲ ▼</span>
                     <span>Select Flight Rows</span>
-                </span>
-                <span class="flex items-center gap-3">
-                    <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">OK</span>
-                    <span>Select / Refresh / Page</span>
                 </span>
                 <span class="flex items-center gap-3">
                     <span class="px-3 py-1 rounded-lg bg-white/15 text-white border border-white/25 font-mono text-base font-black">BACK</span>
