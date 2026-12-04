@@ -395,15 +395,12 @@ function tvApp() {
     getMenuTitle(item) {
       try {
         if (!item) return "";
-        // If an explicit name is provided in the menu item (like "Facilities" or "Room"), prefer it
         const idKey = (item.id || "").toLowerCase().replace(/[\s-]+/g, "_");
-        const nameKey = (item.name || "").toLowerCase().replace(/[\s-]+/g, "_");
         const key = idKey === "apps" ? "applications" : idKey === "livetv" ? "live_tv" : idKey === "ourcity" ? "our_city" : idKey;
-        
-        // Check translation by nameKey first if item has explicit name
-        if (nameKey) {
-          const trName = this.t(`icons.${nameKey}`, "");
-          if (trName && trName !== `icons.${nameKey}`) return trName;
+
+        // If backend explicitly provides a custom name (e.g. "Hotel Info"), prefer it over generic English translation
+        if (item.name && idKey === "hotel_menu") {
+          return item.name;
         }
 
         // Check translation by id/key (skip hotel_info if name is Facilities or distinct)
@@ -1236,15 +1233,19 @@ function tvApp() {
     async startLiveTvPromoFlow() {
       var _a, _b;
       try {
-        const promoChannels = ((_b = (_a = this.hotelData) == null ? void 0 : _a.hotel) == null ? void 0 : _b.media) && Array.isArray(this.hotelData.hotel.media.promo_channels)
-          ? this.hotelData.hotel.media.promo_channels.filter((c) => typeof c === "string" && c.trim().length > 0)
-          : [];
+        const rawPromo = ((_b = (_a = this.hotelData) == null ? void 0 : _a.hotel) == null ? void 0 : _b.media) ? this.hotelData.hotel.media.promo_channels : null;
+        const rawList = Array.isArray(rawPromo) ? rawPromo : (rawPromo && Array.isArray(rawPromo.channels) ? rawPromo.channels : []);
+        const promoChannels = rawList.filter((c) => {
+          if (typeof c === "string") return c.trim().length > 0;
+          if (c && typeof c === "object") return typeof c.url === "string" && c.url.trim().length > 0;
+          return false;
+        });
         if (promoChannels.length > 0 && window.flutterBridge && typeof window.flutterBridge.launchPromoChannels === "function") {
           const hotel = (this.hotelData && this.hotelData.hotel) || {};
           const payload = {
-            property: hotel.property || hotel.name || "",
-            logoUrl: this.hotelLogo || hotel.logo || "",
-            bannerDisplaySeconds: hotel.banner_display_seconds || (hotel.media && hotel.media.banner_display_seconds) || 10,
+            property: (rawPromo && !Array.isArray(rawPromo) && rawPromo.property) || hotel.hotel_name || hotel.property || hotel.name || "",
+            logoUrl: this.hotelLogo || (hotel.media && hotel.media.logo_image) || hotel.logo || "",
+            bannerDisplaySeconds: (rawPromo && !Array.isArray(rawPromo) && rawPromo.bannerDisplaySeconds) || hotel.banner_display_seconds || (hotel.media && hotel.media.banner_display_seconds) || 5,
             channels: promoChannels
           };
           const res = await window.flutterBridge.launchPromoChannels(payload);
