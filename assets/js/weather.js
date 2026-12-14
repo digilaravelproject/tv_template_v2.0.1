@@ -51,7 +51,8 @@ window.TVWeatherController = {
   },
   updateWeatherHeaderStr() {
     var _a, _b, _c, _d;
-    const city = ((_a = this.weatherData) == null ? void 0 : _a.city) || this.weatherCity || this.resolveWeatherCity() || ((_c = (_b = this.hotelData) == null ? void 0 : _b.hotel) == null ? void 0 : _c.city) || "";
+    const rawCity = ((_a = this.weatherData) == null ? void 0 : _a.city) || this.weatherCity || this.resolveWeatherCity() || ((_c = (_b = this.hotelData) == null ? void 0 : _b.hotel) == null ? void 0 : _c.city) || "";
+    const city = typeof this.transliterateText === "function" ? this.transliterateText(rawCity) : rawCity;
     if (!navigator.onLine) {
       this.weatherStr = city;
       return;

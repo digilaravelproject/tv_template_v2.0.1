@@ -210,13 +210,13 @@ function tvApp() {
     // --- 100% OFFLINE TRANSLATION ENGINE ---
     t(key, fallback = "") {
       try {
-        if (!key || !this.currentLangTranslations) return fallback || key;
+        if (!key || !this.currentLangTranslations) return this.transliterateText(fallback || key);
         let curr = this.currentLangTranslations;
         for (const p of key.split(".")) {
           if (curr && typeof curr === "object" && p in curr) curr = curr[p];
-          else return fallback || key;
+          else return fallback === "" ? "" : this.transliterateText(fallback || key);
         }
-        return typeof curr === "string" || typeof curr === "number" ? String(curr) : fallback || key;
+        return typeof curr === "string" || typeof curr === "number" ? String(curr) : (fallback === "" ? "" : this.transliterateText(fallback || key));
       } catch (e) {
         return fallback || key;
       }
@@ -246,6 +246,19 @@ function tvApp() {
         } catch (fetchErr) {
           console.warn("[LanguageEngine] Error fetching language:", langFile, fetchErr);
         }
+        if (!this.phoneticMap) {
+          try {
+            if (typeof window.loadLocalJson === "function") {
+              this.phoneticMap = await window.loadLocalJson(`languages/lanaguges.json?t=${Date.now()}`);
+            } else {
+              const pRes = await fetch(`languages/lanaguges.json?t=${Date.now()}`);
+              if (pRes.ok) this.phoneticMap = await pRes.json();
+            }
+          } catch (_) {
+          }
+        }
+        if (typeof this.updateGreeting === "function") this.updateGreeting();
+        if (typeof this.updateWeatherStr === "function") this.updateWeatherStr();
         try {
           const html = document.documentElement;
           if (html) {
@@ -266,6 +279,30 @@ function tvApp() {
         console.warn("[LanguageEngine] Error in loadLanguage:", err);
       }
     },
+    transliterateText(text) {
+      if (!text || typeof text !== "string") return text;
+      const fileToCode = {
+        "english.json": "en", "hindi.json": "hi", "marathi.json": "mr", "arabic.json": "ar",
+        "russian.json": "ru", "assamese.json": "as", "bengali.json": "bn", "chinese.json": "zh",
+        "french.json": "fr", "german.json": "de", "gujrati.json": "gu", "hebrew.json": "he",
+        "kannada.json": "kn", "konkani.json": "kok", "malayalam.json": "ml", "portuguese.json": "pt",
+        "punjabi.json": "pa", "spanish.json": "es", "tamil.json": "ta", "telugu.json": "te", "urdu.json": "ur"
+      };
+      const langCode = (this.currentLangTranslations && this.currentLangTranslations.lang_code) || fileToCode[this.selectedLangFile] || "en";
+      if (langCode === "en" || !this.phoneticMap) return text;
+      let out = "";
+      for (const ch of text) {
+        const upper = ch.toUpperCase();
+        const entry = this.phoneticMap[upper];
+        if (entry && entry[langCode]) {
+          let val = String(entry[langCode]).split("(")[0].split("/")[0].trim();
+          out += val || ch;
+        } else {
+          out += ch;
+        }
+      }
+      return out;
+    },
     updateGreeting() {
       var _a;
       try {
@@ -277,7 +314,7 @@ function tvApp() {
         if ((_a = this.hotelData) == null ? void 0 : _a.guest_info) {
           guestName = typeof this.hotelData.guest_info === "string" ? this.hotelData.guest_info.trim() : this.hotelData.guest_info.name || this.hotelData.guest_info.guest_name || "Guest";
         }
-        this.greetingStr = `${timeGreeting}, ${guestName}`;
+        this.greetingStr = `${timeGreeting}, ${this.transliterateText(guestName)}`;
       } catch (e) {
         this.greetingStr = "Welcome, Guest";
       }
@@ -398,18 +435,11 @@ function tvApp() {
         const idKey = (item.id || "").toLowerCase().replace(/[\s-]+/g, "_");
         const key = idKey === "apps" ? "applications" : idKey === "livetv" ? "live_tv" : idKey === "ourcity" ? "our_city" : idKey;
 
-        // If backend explicitly provides a custom name (e.g. "Hotel Info"), prefer it over generic English translation
-        if (item.name && idKey === "hotel_menu") {
-          return item.name;
-        }
-
-        // Check translation by id/key (skip hotel_info if name is Facilities or distinct)
-        if (idKey !== "hotel_info" || !item.name || item.name.toLowerCase().includes("hotel")) {
-          const trKey = this.t(`icons.${key}`, "");
-          if (trKey && trKey !== `icons.${key}`) return trKey;
-        }
+        // Check translation by id/key
+        const trKey = this.t(`icons.${key}`, "");
+        if (trKey && trKey !== `icons.${key}`) return trKey;
         
-        return item.name || "";
+        return this.transliterateText(item.name || "");
       } catch (e) {
         return (item == null ? void 0 : item.name) || "";
       }
