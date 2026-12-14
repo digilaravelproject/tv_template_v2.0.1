@@ -70,6 +70,20 @@
         "nov": "November",
         "dec": "December"
     },
+    "months_short": {
+        "jan": "JAN",
+        "feb": "FEB",
+        "mar": "MAR",
+        "apr": "APR",
+        "may": "MAY",
+        "jun": "JUN",
+        "jul": "JUL",
+        "aug": "AUG",
+        "sep": "SEP",
+        "oct": "OCT",
+        "nov": "NOV",
+        "dec": "DEC"
+    },
     "icons": {
         "live_tv": "Live TV",
         "room_service": "Room Service",

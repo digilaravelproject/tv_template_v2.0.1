@@ -1,29 +1,29 @@
 {
   "status": true,
   "message": "Template version details fetched successfully.",
-  "server_time": "2026-12-01T16:04:39+05:30",
-  "timestamp": 1796121279800,
+  "server_time": "2026-12-04T15:16:20+05:30",
+  "timestamp": 1796377580231,
   "timezone": "Asia\/Kolkata",
   "utc_offset_seconds": 19800,
   "data": {
     "auth": {
-      "token": "clAlDxfUU0eezeV4LhOqb9eVHhmxdRBIJToz3XQWoNVSrcbNaCvcsqWLaHnyIj8gxBOSlM1FndmCuRU1",
+      "token": "EmijkFPyG268urG37ANBy5uz8tkUt1xkdj0FIv9MGMV5fQ4SDK8B3PODRaw5On9d9pdVD0N9CxHadKgD",
       "is_demo": false,
       "demo_expires_at": null,
       "demo_days_left": null
     },
     "template": {
       "template_id": 2,
-      "latest_version": "16.5",
-      "old_version": "16.0",
-      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v16_5_1796120789.zip",
-      "uploaded_at": "2026-12-01T15:56:31+05:30",
+      "latest_version": "24.5",
+      "old_version": null,
+      "download_url": "https:\/\/app.paxtvlauncher.com\/storage\/templates\/theme_2_v24_5_1796376964.zip",
+      "uploaded_at": "2026-12-04T15:06:06+05:30",
       "is_update_available": false
     },
     "device": {
       "room_no": "101",
       "device_id": "f228a95a52021f63",
-      "mac_address": "DE:0D:43:43:6A:6C",
+      "mac_address": "F6:A0:FF:10:58:2A",
       "ip_address": "192.168.1.116",
       "model": "DV-905XSTV HTL",
       "brand": "DishTV",
@@ -48,7 +48,48 @@
         "logo_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_logos\/logo_1795864080_dfDBf48L.webp",
         "cover_image": "https:\/\/app.paxtvlauncher.com\/uploads\/hotel_images\/cover_1795863925_VIxIZgeZ.webp",
         "slider_images": [],
-        "background_video": "https:\/\/youtu.be\/17al4boOlOA"
+        "promo_channels": {
+          "property": "W Hotel",
+          "location": "Panjim",
+          "bannerDisplaySeconds": 5,
+          "channels": [
+            {
+              "channelNo": 1,
+              "title": "Channel 1",
+              "description": "",
+              "url": "http:\/\/192.168.1.25\/videos\/1_whotel.mp4",
+              "localFallback": ""
+            },
+            {
+              "channelNo": 2,
+              "title": "Channel 2",
+              "description": "",
+              "url": "https:\/\/feeds.intoday.in\/aajtak\/api\/aajtakhd\/master.m3u8",
+              "localFallback": ""
+            },
+            {
+              "channelNo": 3,
+              "title": "Channel 3",
+              "description": "",
+              "url": "https:\/\/dknttpxmr0dwf.cloudfront.net\/index_57.m3u8",
+              "localFallback": ""
+            },
+            {
+              "channelNo": 4,
+              "title": "Channel 4",
+              "description": "",
+              "url": "https:\/\/youtu.be\/17al4boOlOA?si=jFdRuYU3T2InrWrO",
+              "localFallback": ""
+            },
+            {
+              "channelNo": 5,
+              "title": "Channel 5",
+              "description": "",
+              "url": "\/sdcard\/HotelVideos\/W_Property_2026.mp4",
+              "localFallback": ""
+            }
+          ]
+        }
       },
       "active_plan": {
         "plan_name": "Premium Plan",
@@ -57,12 +98,7 @@
         "expiry_date": "2027-11-23T15:46:19+05:30"
       }
     },
-    "guest_info": {
-      "name": "Sameer Darekar",
-      "mobile_number": "986578778",
-      "check_in_datetime": "2026-12-01T10:02:00+05:30",
-      "check_out_datetime": "2026-12-04T10:03:00+05:30"
-    },
+    "guest_info": null,
     "active_ott": [
       {
         "id": "netflix",
@@ -113,26 +149,26 @@
     "menus": [
       {
         "id": "hotel_menu",
-        "name": "Hotel Information",
-        "icon": "assets\/images\/icons\/hotelinfo.png",
+        "name": "Hotel Info",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374784_zRAuC4v0.webp",
         "status": "show",
         "sub_menus": [
           {
             "id": "room_info",
             "name": "About Us",
-            "icon": "assets\/images\/icons\/amenities.png",
+            "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374816_VIi9dQ9W.webp",
             "status": "show"
           },
           {
             "id": "amenities",
             "name": "Amenities",
-            "icon": "assets\/images\/icons\/roomservice.png",
+            "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374824_QjtS2loD.webp",
             "status": "show"
           },
           {
             "id": "hotel_info",
             "name": "Bar & Restaurant",
-            "icon": "assets\/images\/icons\/hotelinfo.png",
+            "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374830_NYJPHALg.webp",
             "status": "show"
           }
         ]
@@ -140,55 +176,55 @@
       {
         "id": "apps",
         "name": "Applications",
-        "icon": "assets\/images\/icons\/apps.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374910_DY8nrPqE.webp",
         "status": "show"
       },
       {
         "id": "language",
         "name": "Language",
-        "icon": "assets\/images\/icons\/languages.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374917_VulUVc3N.webp",
         "status": "show"
       },
       {
         "id": "livetv",
         "name": "Live TV",
-        "icon": "assets\/images\/icons\/livetv.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374924_y0ai5Jly.webp",
         "status": "show"
       },
       {
         "id": "flights",
         "name": "Flights",
-        "icon": "assets\/images\/icons\/flights.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374930_b7yCG1RJ.webp",
         "status": "show"
       },
       {
         "id": "weather",
         "name": "Weather",
-        "icon": "assets\/images\/icons\/weather.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374949_f3miPT2x.webp",
         "status": "show"
       },
       {
         "id": "settings",
         "name": "Settings",
-        "icon": "assets\/images\/icons\/settings.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374954_tz2FiIgS.webp",
         "status": "show"
       },
       {
         "id": "input",
         "name": "TV Input",
-        "icon": "assets\/images\/icons\/input.png",
-        "status": "hide"
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796374960_ZW8VaxVh.webp",
+        "status": "show"
       },
       {
         "id": "ourcity",
         "name": "Our City",
-        "icon": "assets\/images\/icons\/ourcity.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796375021_WztGENkP.webp",
         "status": "show"
       },
       {
         "id": "screen_cast",
         "name": "Screen Cast",
-        "icon": "assets\/images\/icons\/cast.png",
+        "icon": "https:\/\/app.paxtvlauncher.com\/uploads\/menu_icons\/menu_icon_1796375030_dw8aI8Pl.webp",
         "status": "show"
       }
     ],

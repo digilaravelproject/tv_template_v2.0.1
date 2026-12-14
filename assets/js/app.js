@@ -297,8 +297,8 @@ function tvApp() {
         const dKey = dayKeys[now.getDay()];
         const mKey = monthKeys[now.getMonth()];
         const dayStr = this.t(`days_short.${dKey}`, this.t(`days.${dKey}`, defaultDays[now.getDay()]));
-        const monthStr = this.t(`months.${mKey}`, defaultMonths[now.getMonth()]);
-        this.dateStr = `${dayStr}, ${monthStr} ${now.getDate()}`;
+        const monthStr = this.t(`months_short.${mKey}`, defaultMonths[now.getMonth()].toUpperCase());
+        this.dateStr = `${dayStr}, ${now.getDate()} ${monthStr} ${now.getFullYear()}`;
       } catch (e) {
         console.warn("[TVApp] updateClock error:", e);
       }
